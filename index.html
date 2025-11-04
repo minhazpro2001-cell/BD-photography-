@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photographer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scrollbar for aesthetics */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+        .gallery-item {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        /* Style for the modal (optional, but good for large image view) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 100;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 900px;
+            border-radius: 0.5rem;
+        }
+        .modal-content, #caption {
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+        @keyframes zoom {
+            from {transform:scale(0)}
+            to {transform:scale(1)}
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-black/90 shadow-lg backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Name -->
+                <a href="#home" class="text-2xl font-bold tracking-wider text-amber-400">P. NAME</a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-amber-400 transition duration-150">Home</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-amber-400 transition duration-150">Portfolio</a>
+                    <a href="#about" class="text-gray-300 hover:text-amber-400 transition duration-150">About</a>
+                    <a href="#contact" class="text-gray-300 hover:text-amber-400 transition duration-150">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-amber-400 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95">
+            <a href="#home" class="block px-4 py-2 text-base text-gray-300 hover:bg-gray-800" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+            <a href="#portfolio" class="block px-4 py-2 text-base text-gray-300 hover:bg-gray-800" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Portfolio</a>
+            <a href="#about" class="block px-4 py-2 text-base text-gray-300 hover:bg-gray-800" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About</a>
+            <a href="#contact" class="block px-4 py-2 text-base text-gray-300 hover:bg-gray-800" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <!-- Background Image (Placeholder) -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/1a1a1a/e0a700?text=Your+Signature+Image');">
+            <!-- Overlay to darken the image slightly -->
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+        </div>
+        <div class="relative z-10 p-6 max-w-3xl">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                Capturing <span class="text-amber-400">Moments</span>, Telling <span class="text-amber-400">Stories</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8">
+                I specialize in landscape, portrait, and documentary photography.
+            </p>
+            <a href="#portfolio" class="inline-block px-8 py-3 bg-amber-500 text-black font-semibold rounded-lg shadow-xl hover:bg-amber-400 transition duration-300 transform hover:scale-105">
+                View My Work
+            </a>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+    <section id="portfolio" class="py-20 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12 text-amber-400">The Gallery</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <!-- Gallery Item 1 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/800x600/333333/ffffff?text=Landscape+1', 'Majestic mountain range at sunrise')">
+                <img src="https://placehold.co/400x300/333333/ffffff?text=Landscape+1" alt="Landscape Photo 1" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 2 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/600x800/444444/ffffff?text=Portrait+2', 'A moody, high-contrast portrait')">
+                <img src="https://placehold.co/300x400/444444/ffffff?text=Portrait+2" alt="Portrait Photo 2" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 3 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/800x600/555555/ffffff?text=Street+3', 'Busy city street at night')">
+                <img src="https://placehold.co/400x300/555555/ffffff?text=Street+3" alt="Street Photo 3" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 4 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/600x800/666666/ffffff?text=Wildlife+4', 'Close-up of a bird in flight')">
+                <img src="https://placehold.co/300x400/666666/ffffff?text=Wildlife+4" alt="Wildlife Photo 4" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 5 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/800x600/777777/ffffff?text=Abstract+5', 'Minimalist abstract shot')">
+                <img src="https://placehold.co/400x300/777777/ffffff?text=Abstract+5" alt="Abstract Photo 5" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 6 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/600x800/888888/ffffff?text=Wedding+6', 'A candid moment from a wedding')">
+                <img src="https://placehold.co/300x400/888888/ffffff?text=Wedding+6" alt="Wedding Photo 6" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 7 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/800x600/999999/ffffff?text=Food+7', 'Gourmet food styled shot')">
+                <img src="https://placehold.co/400x300/999999/ffffff?text=Food+7" alt="Food Photo 7" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+            <!-- Gallery Item 8 -->
+            <div class="gallery-item rounded-lg overflow-hidden shadow-lg bg-gray-800" onclick="openModal('https://placehold.co/600x800/aaaaaa/ffffff?text=Travel+8', 'A vibrant travel destination')">
+                <img src="https://placehold.co/300x400/aaaaaa/ffffff?text=Travel+8" alt="Travel Photo 8" class="w-full h-auto object-cover transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal (Lightbox) for viewing images -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+        <div id="caption" class="text-center text-gray-300 p-4 text-lg"></div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="bg-gray-800 py-20 md:py-32">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-amber-400">My Story</h2>
+            <div class="flex flex-col md:flex-row items-center space-y-8 md:space-y-0 md:space-x-12">
+                <!-- Profile Image Placeholder -->
+                <div class="w-48 h-48 flex-shrink-0">
+                    <img class="w-full h-full object-cover rounded-full shadow-2xl border-4 border-amber-500" src="https://placehold.co/400x400/1f2937/fff?text=Profile" alt="Photographer Profile">
+                </div>
+                <!-- About Text -->
+                <div class="text-gray-300 text-lg leading-relaxed">
+                    <p class="mb-4">
+                        Hello! I'm **[Your Name]**, a professional photographer based in [Your City]. My journey began [Number] years ago with a simple film camera, and since then, I've dedicated myself to capturing the fleeting beauty of the world around us.
+                    </p>
+                    <p class="mb-4">
+                        I believe that every photograph should tell a compelling story, whether it's the subtle emotion in a portrait, the vast scale of a landscape, or the chaos of a street scene. My style blends **cinematic composition** with **authentic human emotion**.
+                    </p>
+                    <p>
+                        I work in [mention specific niches: e.g., corporate events, weddings, fine art prints] and am always excited to take on new projects. Let's create something memorable together!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12 text-amber-400">Get In Touch</h2>
+        <div class="max-w-2xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl">
+            <p class="text-center text-gray-300 mb-6">
+                Ready to start a project? Send me a message, and I'll get back to you as soon as possible.
+            </p>
+            <form action="#" method="POST">
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-amber-500 focus:border-amber-500 text-white">
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-amber-500 focus:border-amber-500 text-white">
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                    <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-amber-500 focus:border-amber-500 text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full px-4 py-3 bg-amber-500 text-black font-semibold rounded-lg shadow-md hover:bg-amber-400 transition duration-300 transform hover:scale-[1.01]">
+                    Send Message
+                </button>
+            </form>
+            <div class="mt-8 text-center text-gray-400">
+                <p>or reach me directly at:</p>
+                <p class="text-lg text-amber-400 font-medium mt-2">
+                    (123) 456-7890 | email@example.com
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 [Your Name]. All rights reserved. | Built with Gemini</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Modal -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Image Modal Functionality ---
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("img01");
+        const captionText = document.getElementById("caption");
+
+        // Function to open the modal
+        function openModal(imageSrc, caption) {
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+            captionText.innerHTML = caption;
+            // Prevent body scrolling when modal is open
+            document.body.style.overflow = "hidden";
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.style.display = "none";
+            // Re-enable body scrolling
+            document.body.style.overflow = "auto";
+        }
+
+        // Close the modal if the user clicks anywhere outside of the image
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close the modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === "block") {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
